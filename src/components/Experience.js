@@ -115,7 +115,7 @@ const Experience = () => {
             position="Programming Course Teacher Assistant"
             company="Department of Physics, Qom University"
             companyLink= 'https://physics.qom.ac.ir'
-            time="Feb 2025 - Present"
+            time="Feb 2025 - Jun 2025"
             address="Qom University"
             work={workQomUniv}
           />
