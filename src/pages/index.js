@@ -5,7 +5,6 @@ import profilePic from "../../public/images/profile/ronio-vector-svg-1024-Code T
 import AnimatedText from "../components/AnimatedText.js";
 import Link from "next/link";
 import { LinkArrow } from "@/components/Icons";
-import HireMe from "@/components/HireMe";
 import TransitionEffect from "@/components/TransitionEffect";
 const imageLoader = require("../../loader");
 export default function Home() {
@@ -28,7 +27,7 @@ export default function Home() {
                 className="!text-6xl !text-left xl:!text-5xl lg:!text-center lg:!text-6xl md:!text-5xl sm:!text-3xl sm:pt-2"
               />
               <p className="my-4 text-base font-medium md:text-sm sm:text-xs">
-              I&apos;m a Backend Developer and AI enthusiast passionate about building intelligent, scalable systems. With expertise in Python, Node.js, and modern web technologies, I specialize in creating efficient backend solutions and integrating AI-driven features into applications. I also enjoy working on the frontend to bring seamless user experiences to life. Whether it&apos;s developing machine learning models or crafting robust APIs, I thrive on solving complex problems and pushing the boundaries of innovation. Let&apos;s build something amazing together!
+              I&apos;m an Electronics Engineer and Backend Developer passionate about building intelligent, reliable systems that combine hardware and software. With expertise in microcontrollers, embedded systems, circuit design, and backend development using Python and Node.js, I specialize in creating end-to-end solutions—from prototyping smart devices to designing efficient APIs and data processing pipelines. I enjoy integrating sensors, devices, and software to deliver seamless, functional products. Whether it&apos;s optimizing embedded systems or developing robust backend infrastructure, I thrive on solving complex problems and pushing the boundaries of innovation. Let’s build something amazing together!
               </p>
               <div className="flex items-center self-start mt-2 lg:self-center">
                 <Link
@@ -51,8 +50,6 @@ export default function Home() {
             </div>
           </div>
         </layout>
-
-        <HireMe />
       </main>
     </>
   );

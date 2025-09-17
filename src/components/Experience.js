@@ -44,7 +44,14 @@ const Experience = () => {
     target: ref,
     offset: ["start end", "center start"],
   });
-
+  const workPhysino = [
+    'Co-Founded and structured a student-driven R&D team.',
+    'Provided initial technical training in programming and electronics.',
+    'Led the group through the transition from learning to project execution.',
+    'Managed team coordination, resources, and project timelines.',
+    'Oversaw design and development of early prototypes (e.g., LabWatch).',
+    'Guided overall vision and direction of the team’s activities.'
+  ];
   const workQomUniv = [
     'Assisted students in understanding fundamental programming concepts.',
     'Conducted lab sessions and guided students in writing efficient code.',
@@ -111,6 +118,14 @@ const Experience = () => {
           className="absolute left-9 top-0 w-[4px] h-full bg-dark origin-top dark:bg-light md:w-[2px] md:left-[30px] xs:left-[20px]"
         />
         <ul className="w-full flex flex-col items-start justify-between ml-4 xs:ml-2 ">
+        <Details
+            position="Co-Founder & Technical Lead"
+            company="Physino Group"
+            companyLink= 'https://physino.ir'
+            time="Apr 2025 - Present"
+            address="Qom University"
+            work={workPhysino}
+          />
         <Details
             position="Programming Course Teacher Assistant"
             company="Department of Physics, Qom University"

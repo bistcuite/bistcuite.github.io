@@ -52,13 +52,12 @@ const about = () => {
                 About Me
               </h2>
               <p className="font-medium">
-              Hi, I&apos;m Hasan, a Backend Developer and AI enthusiast with a knack for building robust, scalable systems and intelligent solutions. My expertise lies in backend development, where I work with technologies like Python, Node.js, and databases to create efficient and reliable applications. I also have hands-on experience in frontend development, using tools like React and Next.js to bring user interfaces to life.
+              Hi, I&apos;m Hasan, a Backend Developer and Electronics enthusiast with a knack for building robust, scalable systems and intelligent solutions. My expertise lies in backend development and electronics engineering, where I work with technologies like Python, C++, Arduino, AVR, ARM, Linux and databases to create efficient and reliable softwares and hardwares. I also have hands-on experience in frontend development, using tools like React and Next.js to bring user interfaces to life.
               </p>
               <p className="my-4 font-medium">
-              What truly drives me is artificial intelligence. I&apos;m passionate about exploring machine learning models, natural language processing, and other AI-driven technologies to solve real-world problems. Whether it&apos;s developing smart algorithms or integrating AI into web applications, I love pushing the boundaries of what&apos;s possible with code.
-              </p>
+              What truly drives me is electronics. I’m passionate about designing circuits, working with microcontrollers, and building systems that connect hardware with the real world. Whether it’s prototyping monitoring devices, integrating sensors, or optimizing embedded systems, I love turning ideas into tangible solutions and pushing the limits of what can be achieved with hardware.              </p>
               <p className="font-medium">
-              When I&apos;m not immersed in code, you can find me diving into the latest AI research, contributing to open-source projects, or working on side projects that combine my love for backend development and AI. Let&apos;s connect and create something innovative together!
+              When I&apos;m not immersed in building circuits or prototyping devices, you can find me exploring the latest trends in electronics, contributing to open-source hardware projects, or working on side projects that combine my love for embedded systems and smart hardware solutions. Let’s connect and create something innovative together!
               </p>
             </div>
 
