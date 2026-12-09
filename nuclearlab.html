@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آزمایشگاه فیزیک هسته‌ای</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f6;--card:#fff;--ink:#14212b;--mut:#5a6b78;--line:#cfdae2;--p:#d6455d;--n:#6b7f90;--ac:#0e8f80;--acbg:#d9f2ee;--bad:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a22;--card:#14262f;--ink:#e6f0f5;--mut:#93a8b5;--line:#28404d;--p:#ff6b81;--n:#9bb0bf;--ac:#2fd4c0;--acbg:#10373a;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:#0d1a22;--card:#14262f;--ink:#e6f0f5;--mut:#93a8b5;--line:#28404d;--p:#ff6b81;--n:#9bb0bf;--ac:#2fd4c0;--acbg:#10373a;--bad:#ff8a80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.8 Vazirmatn,Tahoma,sans-serif}
+main{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.9rem;font-weight:800;margin:8px 0 4px}
+.sub{color:var(--mut);margin:0 0 18px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;border-bottom:2px solid var(--line)}
+nav button{flex:0 0 auto;font:inherit;font-weight:600;border:0;background:none;color:var(--mut);padding:8px 14px;border-radius:8px 8px 0 0;cursor:pointer}
+nav button[aria-selected=true]{color:var(--ink);background:var(--card);box-shadow:inset 0 -3px var(--ac)}
+nav button:focus-visible,.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+section{display:none;background:var(--card);border:1px solid var(--line);border-top:0;padding:18px;border-radius:0 0 12px 12px}
+section.on{display:block}
+h2{font-size:1.25rem;margin:0 0 4px}
+.why{background:var(--acbg);border-radius:8px;padding:8px 12px;font-size:.92rem;margin:8px 0 16px}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.col{flex:1 1 280px;min-width:0}
+canvas{width:100%;max-width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;display:block}
+label{display:block;font-weight:600;margin-top:8px}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.btn{font:inherit;font-weight:600;border:1px solid var(--ac);background:var(--ac);color:#fff;padding:6px 16px;border-radius:8px;cursor:pointer;margin:4px 0 4px 6px}
+.btn.alt{background:none;color:var(--ac)}
+.btn.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.out{font-weight:600;margin-top:10px}
+.sym{font-size:2.6rem;font-weight:800;direction:ltr;display:inline-block;line-height:1}
+.sym sup,.sym sub{font-size:.9rem;font-weight:600;position:relative;display:block;line-height:1}
+.symbox{display:flex;align-items:center;gap:12px}
+.symbox .stack{display:flex;flex-direction:column;direction:ltr}
+.eq{direction:ltr;text-align:left;font-family:Georgia,serif;font-size:1.1rem;background:var(--bg);padding:8px 12px;border-radius:8px;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:340px;direction:ltr}
+.grid i{aspect-ratio:1;border-radius:50%;background:var(--p);transition:.3s}
+.grid i.d{background:var(--line);transform:scale(.6)}
+.bars{display:flex;gap:6px;align-items:flex-end;height:120px;direction:ltr;border-bottom:2px solid var(--line);margin-top:10px}
+.bars div{flex:1;background:var(--ac);border-radius:4px 4px 0 0;position:relative;min-height:2px}
+.bars span{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:.8rem}
+.opt{display:block;width:100%;text-align:right;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:6px 0;cursor:pointer}
+.opt.ok{border-color:var(--ac);background:var(--acbg)}.opt.no{border-color:var(--bad)}
+.fb{font-size:.92rem;color:var(--mut);margin:2px 0 10px}
+small.note{color:var(--mut);display:block;margin-top:10px}
+select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.cr{display:flex;align-items:center;gap:8px;font-size:.88rem;margin:3px 0}.cr span{flex:0 0 96px}.cr .tr{flex:1;height:10px;background:var(--line);border-radius:5px;direction:ltr;overflow:hidden}.cr .tr div{height:100%;background:var(--n);transition:.3s}.cr.me .tr div{background:var(--ac)}.cr.me{font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>آزمایشگاه فیزیک هسته‌ای</h1>
+<p class="sub">مطابق فصل ۶ کتاب فیزیک ۳ (دوازدهم ریاضی): ساختار هسته، پرتوزایی طبیعی و نیمه‌عمر، شکافت و گداخت هسته‌ای.</p><p class="sub">فصل فیزیک هسته‌ای، ریاضی و تجربی دوازدهم. هر برگه یک مفهوم را با یک نوع رسانه امتحان می‌کند.</p>
+<nav role="tablist" id="tabs"></nav>
+
+<section id="s0">
+<h2>ساختار هسته: مدل تعاملی</h2>
+<div class="row"><div class="col"><canvas id="nc" width="400" height="300"></canvas></div>
+<div class="col">
+<label>پروتون (Z): <b id="zv">6</b></label><input type="range" id="z" min="1" max="20" value="6">
+<label>نوترون (N): <b id="nv">6</b></label><input type="range" id="n" min="0" max="25" value="6">
+<div class="symbox"><span class="sym" id="sy"></span><div><div id="nm"></div><div id="ai"></div></div></div>
+<div class="out" id="st"></div><div class="why" style="margin-top:10px">ایزوتوپ‌ها هسته‌هایی با Z یکسان و N متفاوت‌اند: اسلایدر نوترون را تغییر بده تا ایزوتوپ‌های یک عنصر را ببینی. نیروی هسته‌ای قوی، کوتاه‌برد است و بر دافعه‌ی الکتریکی پروتون‌ها غلبه می‌کند.</div>
+<small class="note">قاعده‌ی پایداری در اینجا تقریبی است: برای هسته‌های سبک نسبت N/Z نزدیک ۱ پایدارتر است.</small>
+</div></div>
+</section>
+
+<section id="s1">
+<h2>پرتوزایی: آلفا، بتا، گاما</h2>
+<div id="dbtn"></div>
+<label>تعداد پرتوها: <b id="cv">10</b></label><input type="range" id="cn" min="1" max="50" value="10">
+<button class="btn" id="dfire">شلیک پرتوها</button>
+<canvas id="dc" width="640" height="240" style="margin-top:8px"></canvas>
+<div class="out" id="dcnt"></div>
+<div class="eq" id="deq"></div>
+<div id="dtx"></div>
+</section>
+
+<section id="s2">
+<h2>نیمه‌عمر: مقایسه‌ی عنصرها</h2>
+<label for="hel">عنصر پرتوزا</label><select id="hel"></select>
+<div class="row" style="margin-top:10px"><div class="col"><div class="grid" id="hg"></div></div>
+<div class="col">
+<label>گذر زمان در هر مرحله: <b id="dtv">8</b> روز</label><input type="range" id="dt" min="1" max="30" value="8">
+<button class="btn" id="hs">گذر زمان</button><button class="btn alt" id="hr">شروع دوباره</button>
+<div class="eq" id="hf"></div><div class="out" id="ho"></div>
+<div class="bars" id="hb"></div>
+<small class="note">ستون‌ها تعداد اتم‌های باقی‌مانده‌ی عنصر انتخاب‌شده بعد از هر مرحله است.</small>
+</div></div>
+<h2 style="margin-top:16px;font-size:1.05rem">مقایسه‌ی هم‌زمان (باقی‌مانده از ۱۰۰ اتم)</h2>
+<div id="cmp"></div>
+<small class="note">همه‌ی عنصرها با یک ساعت واحد واپاشی می‌کنند. در هر مرحله هر اتم به‌صورت تصادفی و با احتمال متناسب با نیمه‌عمر واپاشی می‌کند.</small>
+</section>
+
+<section id="s3">
+<h2>شکافت: واکنش زنجیره‌ای</h2>
+<div class="eq">²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + 3n + ≈ ۲۰۰ MeV</div><button class="btn" id="ff">شلیک نوترون</button><button class="btn alt" id="fr">هسته‌های تازه</button>
+<label style="display:inline-flex;gap:6px;align-items:center;margin-inline-start:8px"><input type="checkbox" id="fc"> میله‌های کنترل</label>
+<canvas id="fcv" width="640" height="320" style="margin-top:8px"></canvas>
+<div class="out" id="fo"></div>
+<small class="note">دایره‌های فیروزه‌ای هسته‌ی اورانیوم ۲۳۵ هستند. نقطه‌های تیره نوترون‌اند و دایره‌های قرمز قطعه‌های شکافت. هر شکافت ۲ یا ۳ نوترون تازه آزاد می‌کند.</small>
+</section>
+
+<section id="s5">
+<h2>گداخت هسته‌ای</h2>
+<div class="eq">²H + ³H → ⁴He + n + ۱۷٫۶ MeV</div>
+<label>دما: <b id="tv">120</b> میلیون کلوین</label><input type="range" id="tp" min="10" max="200" value="120">
+<button class="btn" id="fgo">برخورد هسته‌ها</button>
+<canvas id="gc" width="640" height="220" style="margin-top:8px"></canvas>
+<div class="out" id="go"></div>
+</section>
+
+<section id="s4">
+<h2>سوالات</h2>
+<div id="qz"></div>
+</section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const tabs=['ساختار هسته','پرتوزایی طبیعی','نیمه‌عمر','شکافت هسته‌ای','گداخت هسته‌ای','سوالات'];
+tabs.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('role','tab');b.onclick=()=>show(i);$('tabs').appendChild(b)});
+function show(i){document.querySelectorAll('section').forEach((s,j)=>s.classList.toggle('on',i===j));[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-selected',i===j))}
+show(0);
+
+/* 1. nucleus */
+const E=[['H','هیدروژن'],['He','هلیم'],['Li','لیتیم'],['Be','برلیم'],['B','بور'],['C','کربن'],['N','نیتروژن'],['O','اکسیژن'],['F','فلوئور'],['Ne','نئون'],['Na','سدیم'],['Mg','منیزیم'],['Al','آلومینیوم'],['Si','سیلیسیم'],['P','فسفر'],['S','گوگرد'],['Cl','کلر'],['Ar','آرگون'],['K','پتاسیم'],['Ca','کلسیم']];
+const nc=$('nc'),cx=nc.getContext('2d');
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+function drawN(){
+ const Z=+$('z').value,N=+$('n').value,A=Z+N;
+ $('zv').textContent=Z;$('nv').textContent=N;
+ cx.clearRect(0,0,400,300);
+ const R=Math.min(125,18+Math.cbrt(A)*20),r=Math.max(7,Math.min(14,R/Math.cbrt(A)/1.6));
+ seed=11;const items=[];for(let i=0;i<A;i++)items.push(i<Z?'p':'n');
+ for(let i=items.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[items[i],items[j]]=[items[j],items[i]]}
+ items.forEach((t,i)=>{const a=i*2.4,d=Math.sqrt((i+.5)/A)*(R-r);
+  cx.beginPath();cx.arc(200+Math.cos(a)*d,150+Math.sin(a)*d,r,0,7);
+  cx.fillStyle=t==='p'?css('--p'):css('--n');cx.fill();cx.strokeStyle=css('--bg');cx.lineWidth=1.5;cx.stroke()});
+ $('sy').innerHTML='<span style="display:inline-flex;align-items:center;gap:4px"><span style="display:flex;flex-direction:column;font-size:1rem;line-height:1.1"><span>'+A+'</span><span>'+Z+'</span></span><span>'+E[Z-1][0]+'</span></span>';
+ $('nm').textContent=E[Z-1][1]+'، عدد جرمی A = Z + N = '+A;
+ $('ai').textContent='قرمز: '+Z+' پروتون، خاکستری: '+N+' نوترون';
+ const ratio=N/Z,ok=Z<=2?(N>=Z-1&&N<=Z+2):(ratio>=0.95&&ratio<=1.3);
+ $('st').textContent=ok?'N/Z = '+ratio.toFixed(2)+': احتمالاً پایدار':'N/Z = '+ratio.toFixed(2)+': احتمالاً ناپایدار (پرتوزا)';
+ $('st').style.color=ok?'var(--ac)':'var(--bad)';
+}
+$('z').oninput=$('n').oninput=drawN;
+matchMedia('(prefers-color-scheme:dark)').onchange=drawN;
+
+/* 2. decay */
+const D={
+ a:{n:'آلفا (α)',eq:'²³⁸U → ²³⁴Th + ⁴He (α)',t:'هسته‌ی هلیم (۲ پروتون + ۲ نوترون). سنگین و باردار است و با یک ورق کاغذ متوقف می‌شود.'},
+ b:{n:'بتا (β)',eq:'¹⁴C → ¹⁴N + e⁻ + ν̄',t:'الکترون پرانرژی. از کاغذ رد می‌شود و با ورق آلومینیوم متوقف می‌شود.'},
+ g:{n:'گاما (γ)',eq:'⁶⁰Ni* → ⁶⁰Ni + γ',t:'موج الکترومغناطیسی بدون جرم و بار. از کاغذ و آلومینیوم رد می‌شود. سرب ضخیم بیشترشان را جذب می‌کند، اما تعدادی از آن عبور می‌کنند.'}};
+const dc=$('dc'),dx=dc.getContext('2d');let kind='a',P=[],shot=0,pass=[0,0,0];
+const WL=[[220,'کاغذ','#c9b37e',6],[360,'آلومینیوم','#9aa7b0',14],[500,'سرب','#4a5560',30]],TH=[228,376,532],PP={a:[.1,.2,.2],b:[.9,.15,.05],g:[.95,.9,.3]};
+Object.keys(D).forEach(k=>{const b=document.createElement('button');b.className='btn alt';b.textContent=D[k].n;b.onclick=()=>pick(k);b.dataset.k=k;$('dbtn').appendChild(b)});
+function dtext(){$('dcnt').textContent=shot?('از '+shot+' پرتو: '+pass[0]+' از کاغذ، '+pass[1]+' از آلومینیوم و '+pass[2]+' از سرب عبور کرد'):'تعداد پرتوها را تنظیم کن و دکمه‌ی شلیک را بزن.'}
+function pick(k){kind=k;P=[];shot=0;pass=[0,0,0];[...$('dbtn').children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));$('deq').textContent=D[k].eq;$('dtx').textContent=D[k].t+' عبور هر پرتو از هر مانع تصادفی است. احتمال عبور (اعداد فرضی برای نمایش): کاغذ '+Math.round(PP[k][0]*100)+'٪، آلومینیوم '+Math.round(PP[k][1]*100)+'٪، سرب '+Math.round(PP[k][2]*100)+'٪. چند بار شلیک کن تا نتیجه‌ها را مقایسه کنی.';dtext()}
+function fire(){const n=+$('cn').value;P=[];pass=[0,0,0];shot=n;
+ for(let i=0;i<n;i++){let stop=1e9;for(let w=0;w<3;w++){if(Math.random()>PP[kind][w]){stop=WL[w][0]+Math.random()*WL[w][3]*.9;break}}
+  P.push({x:30-Math.random()*150,y:45+Math.random()*150,v:2.5+Math.random()*1.2,stop,l:0,ph:Math.random()*6})}
+ dtext()}
+$('cn').oninput=()=>{$('cv').textContent=$('cn').value};$('dfire').onclick=fire;
+function dloop(){requestAnimationFrame(dloop);if(!$('s1').classList.contains('on'))return;
+ dx.clearRect(0,0,640,240);
+ WL.forEach(w=>{dx.fillStyle=w[2];dx.fillRect(w[0],20,w[3],200);dx.fillStyle=css('--mut');dx.font='13px Vazirmatn,Tahoma';dx.textAlign='center';dx.fillText(w[1],w[0]+w[3]/2,236)});
+ dx.fillStyle=css('--p');dx.fillRect(10,40,20,160);
+ const ca=css('--p'),cb=css('--ac');let ch=false;
+ P.forEach(p=>{
+  if(p.x<p.stop)p.x+=p.v;
+  while(p.l<3&&p.x>=TH[p.l]){pass[p.l]++;p.l++;ch=true}
+  if(p.x<30)return;
+  const stopped=p.x>=p.stop;
+  if(stopped){dx.fillStyle=kind==='g'?cb:kind==='a'?ca:cb;dx.beginPath();dx.arc(p.x,p.y,3,0,7);dx.fill();return}
+  if(kind==='g'){dx.strokeStyle=cb;dx.lineWidth=2.5;dx.beginPath();for(let x=Math.max(32,p.x-26);x<=p.x;x+=2){const y=p.y+Math.sin(x/4+p.ph)*6;x<=Math.max(32,p.x-26)+1?dx.moveTo(x,y):dx.lineTo(x,y)}dx.stroke()}
+  else{dx.fillStyle=kind==='a'?ca:cb;dx.beginPath();dx.arc(p.x,p.y,kind==='a'?7:4,0,7);dx.fill()}
+ });
+ P=P.filter(p=>p.x<660);if(ch)dtext();
+}
+pick('a');dloop();
+
+/* 3. half-life */
+const EL=[['تکنسیم-۹۹m',0.25,'۶ ساعت'],['رادون-۲۲۲',3.82,'۳٫۸ روز'],['ید-۱۳۱',8.02,'۸ روز'],['کبالت-۶۰',1925,'۵٫۳ سال'],['کربن-۱۴',2.09e6,'۵۷۳۰ سال']];
+let pop,hist,tt,sel=2;
+EL.forEach((e,i)=>{const o=document.createElement('option');o.value=i;o.textContent=e[0]+' (نیمه‌عمر '+e[2]+')';$('hel').appendChild(o)});$('hel').value=2;
+const cntOf=i=>pop[i].reduce((a,b)=>a+b,0);
+function hreset(){pop=EL.map(()=>Array(100).fill(1));hist=EL.map(()=>[100]);tt=0;hdraw()}
+function hdraw(){const i=sel;
+ $('hg').innerHTML=pop[i].map(a=>'<i class="'+(a?'':'d')+'"></i>').join('');
+ $('ho').textContent='زمان گذشته: '+tt+' روز. باقی‌مانده از '+EL[i][0]+': '+cntOf(i)+' از ۱۰۰';
+ $('hf').textContent='N = N₀ (½)^(t/T½) = 100 × (½)^('+(tt/EL[i][1]).toFixed(2)+') ≈ '+(100*Math.pow(.5,tt/EL[i][1])).toFixed(1);$('hb').innerHTML=hist[i].slice(-12).map(v=>'<div style="height:'+v+'%"><span>'+v+'</span></div>').join('');
+ $('cmp').innerHTML=EL.map((e,j)=>'<div class="cr'+(j===i?' me':'')+'"><span>'+e[0]+'</span><div class="tr"><div style="width:'+cntOf(j)+'%"></div></div><b>'+cntOf(j)+'</b></div>').join('');
+}
+$('hs').onclick=()=>{const d=+$('dt').value;tt+=d;EL.forEach((e,j)=>{const p=1-Math.pow(2,-d/e[1]);pop[j]=pop[j].map(a=>a&&Math.random()<p?0:a);hist[j].push(cntOf(j))});hdraw()};
+$('hel').onchange=()=>{sel=+$('hel').value;hdraw()};
+$('dt').oninput=()=>{$('dtv').textContent=$('dt').value};
+$('hr').onclick=hreset;hreset();
+
+/* 4. fission */
+const fcv=$('fcv'),fx=fcv.getContext('2d');let U,NE,FR,RG,fis;
+const RODS=[270,430];
+function freset(){U=[];let t=0;while(U.length<24&&t++<5000){const x=60+Math.random()*540,y=25+Math.random()*270;if(RODS.some(r=>Math.abs(x-r)<20))continue;if(U.every(u=>Math.hypot(u.x-x,u.y-y)>34))U.push({x,y,f:0})}NE=[];FR=[];RG=[];fis=0;fout()}
+function fout(){$('fo').textContent='شکافت‌ها: '+fis+' از '+U.length+' | نوترون‌های آزاد: '+NE.length+' | انرژی آزادشده ≈ '+(fis*200)+' MeV'}
+function shoot(){const alive=U.filter(u=>!u.f);const y=alive.length?alive[Math.floor(Math.random()*alive.length)].y+(Math.random()-.5)*16:40+Math.random()*240;NE.push({x:0,y,vx:4,vy:0});fout()}
+$('ff').onclick=shoot;$('fr').onclick=freset;
+function floop(){requestAnimationFrame(floop);if(!$('s3').classList.contains('on'))return;
+ fx.clearRect(0,0,640,320);
+ const rods=$('fc').checked,cu=css('--ac'),cp=css('--p'),ci=css('--ink'),cm=css('--mut');
+ if(rods){fx.fillStyle=cm;RODS.forEach(x=>fx.fillRect(x-4,0,8,320))}
+ U.forEach(u=>{if(!u.f){fx.beginPath();fx.arc(u.x,u.y,14,0,7);fx.fillStyle=cu;fx.fill()}});
+ const nn=[];
+ NE.forEach(n=>{n.x+=n.vx;n.y+=n.vy;
+  if(n.x<-10||n.x>650||n.y<-10||n.y>330)return;
+  if(rods&&RODS.some(x=>Math.abs(n.x-x)<8))return;
+  const h=U.find(u=>!u.f&&Math.hypot(u.x-n.x,u.y-n.y)<17);
+  if(h){h.f=1;fis++;RG.push({x:h.x,y:h.y,r:14,l:20});
+   const a=Math.random()*6.28;[a,a+3.14].forEach(t=>FR.push({x:h.x,y:h.y,vx:Math.cos(t)*1.3,vy:Math.sin(t)*1.3,l:70}));
+   const k=2+(Math.random()<.5?1:0);for(let i=0;i<k;i++){const t=Math.random()*6.28;nn.push({x:h.x,y:h.y,vx:Math.cos(t)*3.6,vy:Math.sin(t)*3.6})}
+   return}
+  nn.push(n)});
+ NE=nn;
+ fx.fillStyle=ci;NE.forEach(n=>{fx.beginPath();fx.arc(n.x,n.y,4.5,0,7);fx.fill()});
+ FR.forEach(f=>{f.x+=f.vx;f.y+=f.vy;f.l--;fx.globalAlpha=Math.max(0,f.l/70);fx.fillStyle=cp;fx.beginPath();fx.arc(f.x,f.y,8,0,7);fx.fill()});
+ fx.globalAlpha=1;FR=FR.filter(f=>f.l>0);
+ RG.forEach(g=>{g.r+=2;g.l--;fx.globalAlpha=Math.max(0,g.l/20);fx.strokeStyle='#f5a623';fx.lineWidth=3;fx.beginPath();fx.arc(g.x,g.y,g.r,0,7);fx.stroke()});
+ fx.globalAlpha=1;RG=RG.filter(g=>g.l>0);
+ fout();
+}
+freset();floop();
+
+/* fusion */
+const gc=$('gc'),gx=gc.getContext('2d');let G={d:300,dir:-1,st:'idle',fl:0,nx:0};const AA=2143;
+function ggo(){G={d:300,dir:-1,st:'move',fl:0,nx:0};$('go').textContent='هسته‌ها در حال نزدیک شدن‌اند...'}
+function dofuse(tun){G.st='fuse';G.fl=40;G.nx=0;$('go').textContent=(tun?'تونل‌زنی کوانتومی (احتمال کم)! ':'')+'گداخت رخ داد: ⁴He و یک نوترون ساخته شد و ۱۷٫۶ MeV انرژی آزاد شد.'}
+$('fgo').onclick=ggo;$('tp').oninput=()=>{$('tv').textContent=$('tp').value};
+function gloop(){requestAnimationFrame(gloop);if(!$('s5').classList.contains('on'))return;
+ gx.clearRect(0,0,640,220);
+ const E=+$('tp').value,cp=css('--p'),cu=css('--ac'),ci=css('--ink');
+ if(G.st==='move'){
+  const r=E-AA*(1/G.d-1/300);
+  if(G.dir<0&&r<=0){G.dir=1;if(Math.random()<.04)dofuse(true)}
+  if(G.st==='move'){G.d+=G.dir*(Math.sqrt(Math.max(r,0))*.6+.5);
+   if(G.d<=20)dofuse(false);
+   else if(G.dir>0&&G.d>=300){G.st='idle';G.d=300;$('go').textContent='دافعه‌ی الکتریکی هسته‌ها را برگرداند. دما را بالاتر ببر (بیش از حدود ۱۰۰ میلیون کلوین).'}}
+ }
+ if(G.st==='idle'||G.st==='move'){[[320-G.d/2,'²H'],[320+G.d/2,'³H']].forEach(a=>{gx.beginPath();gx.arc(a[0],110,13,0,7);gx.fillStyle=cp;gx.fill();gx.fillStyle='#fff';gx.font='12px Georgia';gx.textAlign='center';gx.fillText(a[1],a[0],114)})}
+ else{
+  if(G.fl>0){G.fl--;gx.globalAlpha=G.fl/40;gx.fillStyle='#f5a623';gx.beginPath();gx.arc(320,110,20+(40-G.fl)*2,0,7);gx.fill();gx.globalAlpha=1}
+  gx.beginPath();gx.arc(320,110,18,0,7);gx.fillStyle=cu;gx.fill();gx.fillStyle='#06222a';gx.font='13px Georgia';gx.textAlign='center';gx.fillText('⁴He',320,115);
+  if(G.nx<380){G.nx+=6;gx.fillStyle=ci;gx.beginPath();gx.arc(320+G.nx*.9,110-G.nx*.4,5,0,7);gx.fill()}
+ }
+}
+gloop();
+
+/* 5. questions */
+const QG=[
+ {t:'آسان', qs:[
+  'در نماد ⁴₂He، عدد ۲ نشان‌دهندهٔ چیست و چه رابطه‌ای با تعداد پروتون‌ها دارد؟',
+  'هستهٔ اتم آهن ⁵⁶₂₆Fe چند نوترون دارد؟',
+  'کدام پرتو پرتوزا با یک ورق کاغذ متوقف می‌شود و چرا؟',
+  'نیمه‌عمر یک مادهٔ پرتوزا ۵ روز است. پس از ۱۵ روز چه کسری از هسته‌های اولیه باقی می‌ماند؟',
+  'در واپاشی بتای منفی، عدد اتمی و عدد جرمی هستهٔ دختر چه تغییری می‌کنند؟',
+  'واکنش زنجیره‌ای شکافت در اورانیوم-۲۳۵ با جذب کدام ذره آغاز می‌شود؟',
+  'منبع اصلی انرژی خورشید کدام فرایند هسته‌ای است؟'
+ ]},
+ {t:'متوسط', qs:[
+  'دو ایزوتوپ یک عنصر در چه ویژگی‌ای با هم تفاوت دارند و چرا خواص شیمیایی یکسانی دارند؟',
+  'چرا در هسته‌های سنگین، برای پایدار ماندن، نسبت تعداد نوترون به پروتون باید از ۱ بیشتر باشد؟',
+  'در واپاشی آلفا، عدد اتمی ۲ واحد و عدد جرمی ۴ واحد کاهش می‌یابد. این کاهش را بر اساس ترکیب ذرهٔ آلفا توضیح بده.',
+  'در یک واکنش شکافت اورانیوم-۲۳۵، اگر به‌طور میانگین ۳ نوترون آزاد شود، ضریب تکثیر k چه معنایی دارد و k=1 چه وضعیتی را نشان می‌دهد؟',
+  'چرا اورانیوم طبیعی خالص (با فراوانی حدود ۰٫۷٪ اورانیوم-۲۳۵) برای واکنش زنجیره‌ای پایدار مناسب نیست و غنی‌سازی چه نقشی دارد؟',
+  'در گداخت هسته‌ای، چرا همجوشی دو هستهٔ هیدروژن به دمای بسیار بالا (حدود ۱۰۰ میلیون کلوین) نیاز دارد، در حالی که دمای مرکز خورشید تنها حدود ۱۵ میلیون کلوین است؟',
+  'واپاشی گاما چه تفاوتی با واپاشی آلفا و بتا دارد؟ (به تغییر عدد اتمی و جرمی توجه کن.)'
+ ]},
+ {t:'سخت', qs:[
+  'هسته‌ای با عدد اتمی Z و عدد جرمی A، ابتدا یک واپاشی آلفا و سپس دو واپاشی بتای منفی متوالی انجام می‌دهد. عدد اتمی و جرمی هستهٔ نهایی را بر حسب Z و A بنویس.',
+  'در واکنش شکافت ²³⁵U + n → ¹⁴¹Ba + ⁹²Kr + xn، تعداد نوترون‌های آزادشده (x) را با استفاده از پایستگی عدد جرمی به دست آور.',
+  'اگر در یک نمونهٔ پرتوزا، پس از ۴۸ روز تعداد هسته‌های باقی‌مانده ۱/۱۶ تعداد اولیه باشد، نیمه‌عمر این نمونه چند روز است؟',
+  'چرا انرژی بستگی هسته (و نه صرفاً مجموع جرم نوکلئون‌ها) معیار پایداری هسته است؟ رابطهٔ آن با نقص جرم را توضیح بده.',
+  'در یک راکتور هسته‌ای، میله‌های کنترل از چه ماده‌ای ساخته می‌شوند و چگونه از فاجعهٔ واکنش زنجیره‌ای کنترل‌نشده جلوگیری می‌کنند؟',
+  'در فرایند گداخت ²H + ³H → ⁴He + n + ۱۷٫۶ MeV، با استفاده از هم‌ارزی جرم و انرژی، توضیح بده چرا مجموع جرم واکنش‌دهنده‌ها از مجموع جرم فراورده‌ها بیشتر است.'
+ ]}
+];
+let qi=0;
+$('qz').innerHTML = QG.map(g =>
+  '<h3 style="font-size:.95rem;color:var(--ac);margin:16px 0 6px">سوالات '+g.t+'</h3>' +
+  g.qs.map(q => {
+    qi++;
+    return '<div style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;line-height:1.9">'
+      + '<b style="color:var(--ac)">'+qi+'.</b> <span>'+q+'</span></div>';
+  }).join('')
+).join('');
+
+drawN();
+</script>
+</body>
+</html>
