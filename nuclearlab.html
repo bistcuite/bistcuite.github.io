@@ -120,17 +120,24 @@ select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--li
 <div id="qz"></div>
 </section>
 </main>
-<!-- دکمه دانلود با شناسه -->
-<a href="/nuclearlab.html" download="nuclearlab.html" id="downloadBtn" style="display: none;">دانلود</a>
+<button onclick="forceDownload('file.html', 'my-file.html')">دانلود فایل</button>
 
 <script>
-  window.addEventListener('load', function() {
-    const urlParams = new URLSearchParams(window.location.search);
-    // اگر پارامتر download=1 در آدرس بود، به‌طور خودکار کلیک کن
-    if (urlParams.get('download') === '1') {
-      document.getElementById('downloadBtn').click();
-    }
-  });
+function forceDownload(url, filename) {
+  fetch(url)
+    .then(response => response.blob())
+    .then(blob => {
+      const blobUrl = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(blobUrl);
+    })
+    .catch(err => console.error('Download failed:', err));
+}
 </script>
 <script>
 const $=id=>document.getElementById(id);
