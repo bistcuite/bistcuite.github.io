@@ -120,7 +120,18 @@ select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--li
 <div id="qz"></div>
 </section>
 </main>
+<!-- دکمه دانلود با شناسه -->
+<a href="/nuclearlab.html" download="nuclearlab.html" id="downloadBtn" style="display: none;">دانلود</a>
 
+<script>
+  window.addEventListener('load', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    // اگر پارامتر download=1 در آدرس بود، به‌طور خودکار کلیک کن
+    if (urlParams.get('download') === '1') {
+      document.getElementById('downloadBtn').click();
+    }
+  });
+</script>
 <script>
 const $=id=>document.getElementById(id);
 const tabs=['ساختار هسته','پرتوزایی طبیعی','نیمه‌عمر','شکافت هسته‌ای','گداخت هسته‌ای','سوالات'];
